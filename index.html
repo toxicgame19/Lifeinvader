@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d62828">
+  <meta name="description" content="Lifeinvader — a place to share what is happening.">
+  <title>Lifeinvader</title>
+  <style>
+    :root{--accent:#d62828;--accent-dark:#b21e1e;--accent-soft:rgba(214,40,40,.11);--bg:#f4f5f7;--panel:#fff;--text:#202329;--muted:#737b87;--line:#e4e6eb;--hover:#f1f2f4;--shadow:0 8px 28px rgba(25,30,40,.06);--radius:15px;--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    [data-theme="dark"]{--bg:#121418;--panel:#1b1f25;--text:#eef0f3;--muted:#a0a7b2;--line:#303640;--hover:#262b33;--shadow:0 8px 28px rgba(0,0,0,.2);color-scheme:dark}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font);background:var(--bg);color:var(--text)}body{min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}.wrap{max-width:1160px;margin:0 auto;padding:24px 18px 60px}.topbar{height:60px;position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100vw - 1160px)/2));gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;letter-spacing:-.4px;white-space:nowrap}.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900}.brand b{color:var(--accent)}.top-actions{display:flex;align-items:center;gap:9px}.top-user{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);font-weight:650;padding:4px 8px;border-radius:99px}.top-user:hover{background:var(--hover)}.avatar{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;object-fit:cover;font-weight:750;flex:0 0 auto;overflow:hidden}.avatar.sm{width:32px;height:32px;font-size:12px}.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}.avatar.lg{width:86px;height:86px;font-size:28px;border:4px solid var(--panel)}.btn{border:0;border-radius:999px;padding:10px 17px;font-weight:650;font-size:14px;transition:.15s}.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}.btn.secondary{background:var(--hover);color:var(--text)}.btn.outline{background:transparent;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.icon-btn{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:18px}.icon-btn:hover{background:var(--hover);color:var(--text)}.grid{display:grid;grid-template-columns:245px minmax(0,1fr) 265px;gap:20px;align-items:start}.stack{display:flex;flex-direction:column;gap:15px;min-width:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.profile-card{overflow:hidden;text-align:center}.cover{height:72px;background:linear-gradient(130deg,var(--accent),#f09a9a)}.profile-card .avatar{margin:-40px auto 0}.profile-info{padding:10px 16px 18px}.profile-info h2{font-size:17px;margin:7px 0 2px}.handle{font-size:13px;color:var(--muted)}.bio{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.stats{display:flex;justify-content:center;gap:28px;margin:16px 0}.stats div{display:flex;flex-direction:column}.stats b{font-size:17px}.stats span{font-size:12px;color:var(--muted)}.composer{padding:15px}.compose-row{display:flex;gap:12px;align-items:flex-start}.compose-row textarea{flex:1;min-height:62px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font-size:16px;padding:8px 0}.compose-actions{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:8px}.counter{margin-left:auto;color:var(--muted);font-size:12px}.preview{position:relative;margin:10px 0 0}.preview img{max-height:300px;width:100%;object-fit:contain;border-radius:10px;background:var(--hover)}.preview button{position:absolute;right:8px;top:8px;background:#111b;color:white;border:0;border-radius:50%;width:30px;height:30px}.post{padding:15px 16px 8px}.post-head{display:flex;gap:10px;align-items:center}.post-meta{min-width:0;flex:1}.post-author{font-size:14px;font-weight:750;border:0;padding:0;background:none;color:var(--text);text-align:left}.post-author:hover{text-decoration:underline}.post-time{color:var(--muted);font-size:12px;margin-top:2px}.verified{color:#1d9bf0;font-size:14px}.post-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:13px 0}.post-image{width:100%;max-height:510px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:var(--hover);margin:2px 0 8px}.post-actions{display:flex;gap:5px;border-top:1px solid var(--line);padding-top:7px;margin-top:8px;flex-wrap:wrap}.action{border:0;border-radius:99px;background:transparent;color:var(--muted);padding:8px 11px;font-weight:650;font-size:13px}.action:hover{background:var(--hover);color:var(--text)}.action.active{color:var(--accent);background:var(--accent-soft)}.post-delete{margin-left:auto}.comments{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.comment{display:flex;gap:8px;padding:8px 0}.comment-content{background:var(--hover);border-radius:12px;padding:8px 11px;min-width:0;flex:1}.comment-content b{font-size:12px}.comment-content p{margin:3px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.4}.comment-form{display:flex;gap:8px;margin:10px 0 4px}.comment-form input{flex:1;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:10px 13px;outline:0}.widget{padding:16px}.widget h3{margin:0 0 12px;font-size:15px}.trend{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.trend:last-child{border:0}.trend b{color:var(--accent)}.empty{text-align:center;padding:36px 18px}.empty .symbol{font-size:30px}.empty h3{margin:8px 0 4px}.search{width:100%;border:1px solid var(--line);border-radius:99px;padding:10px 14px;background:var(--bg);color:var(--text);outline:0}.search:focus,.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.profile-hero{overflow:hidden}.profile-cover{height:150px}.profile-hero-body{padding:0 22px 22px}.profile-hero .avatar{margin-top:-48px;margin-bottom:12px}.profile-hero h1{font-size:23px;margin:0 0 2px}.profile-hero .stats{justify-content:flex-start}.field{margin:0 0 14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);outline:0}.field textarea{resize:vertical;min-height:86px}.auth-screen{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:28px 16px}.auth-card{width:min(100%,440px);padding:28px}.auth-card .brand{margin-bottom:20px}.auth-card h1{font-size:23px;margin:0 0 5px}.auth-card .sub{color:var(--muted);font-size:14px;margin:0 0 22px}.switch-auth{font-size:13px;text-align:center;margin:18px 0 0}.text-btn{border:0;background:none;color:var(--accent);font-weight:700;padding:0}.notice{padding:12px 14px;background:var(--accent-soft);border-radius:10px;color:var(--text);font-size:13px;line-height:1.5;margin:10px 0}.error{color:#d62828;font-size:13px;margin:8px 0}.modal-backdrop{position:fixed;inset:0;background:#080b13aa;z-index:60;display:grid;place-items:center;padding:16px}.modal{width:min(100%,520px);max-height:90vh;overflow:auto;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0;font-size:18px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;background:#202329;color:#fff;padding:11px 16px;border-radius:99px;font-size:13px;box-shadow:var(--shadow)}.admin-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.admin-row:last-child{border:0}.admin-row .grow{flex:1;min-width:0}.admin-row b{font-size:13px}.admin-row small{display:block;color:var(--muted)}.badge{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:var(--muted)}.hidden-file{display:none}.auth-divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:16px 0}.auth-divider:before,.auth-divider:after{content:"";height:1px;background:var(--line);flex:1}.config-screen{max-width:720px;margin:70px auto;padding:24px}.config-screen .card{padding:26px}.config-screen h1{margin-top:0}.config-screen code{background:var(--hover);padding:2px 5px;border-radius:5px}
+    @media(max-width:980px){.grid{grid-template-columns:220px minmax(0,1fr)}.right-col{display:none}}
+    @media(max-width:700px){.topbar{padding:0 12px}.top-user span{display:none}.wrap{padding:14px 10px 40px}.grid{grid-template-columns:1fr}.left-col{display:none}.auth-card{padding:22px}.profile-hero-body{padding:0 16px 18px}.post{padding:13px 12px 7px}.composer{padding:12px}.compose-row textarea{font-size:15px}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0"><div class="brand-mark">L</div><span><b>Life</b>invader</span></div>
+    <div class="top-actions" id="topActions" hidden>
+      <button class="btn outline" id="adminTop" type="button" hidden>Creator</button>
+      <button class="icon-btn" id="settingsOpen" title="Settings" aria-label="Settings">⚙</button>
+      <button class="top-user" id="topProfile"><span class="avatar sm" id="topAvatar"></span><span id="topName"></span></button>
+      <button class="btn outline" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+  <main id="root"></main>
+  <div id="modalRoot"></div>
+  <div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Add the URL and publishable/anon key from Supabase > Project Settings > API.
+  // Never put a service_role or secret key in this browser file.
+  const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+  const MEDIA_BUCKET = 'lifeinvader-media';
+  const MAX_POST_LENGTH = 280;
+  const MAX_COMMENT_LENGTH = 500;
+  const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+  const isConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) &&
+    SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes('YOUR_');
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const root = $('#root');
+  const modalRoot = $('#modalRoot');
+  const state = { client:null, user:null, profile:null, feed:[], view:'feed', viewedProfile:null, isAdmin:false, sharedPost:null, followInfo:null, theme:localStorage.getItem('li-theme') || 'light', accent:localStorage.getItem('li-accent') || '#d62828', openComments:new Set(), pendingPostImage:null };
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function safeImageUrl(value) {
+    try { const u = new URL(value, location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; }
+    catch (_) { return ''; }
+  }
+  function initials(name) { return String(name || '?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase() || '?'; }
+  function avatarHtml(profile, size='') {
+    const cls = `avatar ${size}`.trim();
+    const src = safeImageUrl(profile?.avatar_url);
+    return src ? `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(profile?.display_name || 'Avatar')}">` : `<div class="${cls}" aria-label="Avatar">${escapeHtml(initials(profile?.display_name))}</div>`;
+  }
+  function timeAgo(value) {
+    const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime())/1000));
+    if(seconds<60) return 'just now'; if(seconds<3600) return `${Math.floor(seconds/60)}m`;
+    if(seconds<86400) return `${Math.floor(seconds/3600)}h`; if(seconds<604800) return `${Math.floor(seconds/86400)}d`;
+    return new Date(value).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  }
+  function toast(message) {
+    const el=$('#toast'); el.textContent=message; el.hidden=false;
+    clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.hidden=true,2800);
+  }
+  function setTheme() {
+    document.documentElement.dataset.theme=state.theme;
+    document.documentElement.style.setProperty('--accent',state.accent);
+    document.documentElement.style.setProperty('--accent-dark',state.accent);
+    document.documentElement.style.setProperty('--accent-soft',hexToRgba(state.accent,.11));
+  }
+  function hexToRgba(hex,a) {
+    const n=parseInt(String(hex).replace('#',''),16); if(!Number.isFinite(n)) return `rgba(214,40,40,${a})`;
+    return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+  }
+  function showConfig() {
+    $('#topActions').hidden=true;
+    root.innerHTML=`<section class="config-screen"><div class="card"><div class="brand"><div class="brand-mark">L</div><span><b>Life</b>invader</span></div><h1>Connect your Lifeinvader backend</h1><p class="muted">The social network needs a shared database and authentication service. This release uses Supabase for accounts, posts, comments, votes and image storage.</p><div class="notice"><b>Configuration required:</b> open <code>index.html</code> and replace <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> near the top of the script with your Supabase Project URL and publishable/anon key. Then run <code>supabase_setup.sql</code> in the Supabase SQL Editor.</div><p>Do not paste a <b>service_role</b> or secret key into this file. Only the publishable/anon key belongs in a browser app. Database Row Level Security in the SQL file restricts actions to the signed-in user.</p><p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Open Supabase Dashboard</a></p><p class="muted small">This is intentional: the app will not pretend to be a multi-user social network until a real backend is configured.</p></div></section>`;
+  }
+  function showResetPassword(){
+    $('#topActions').hidden=true;
+    root.innerHTML=`<section class="auth-screen"><div class="auth-card card"><div class="brand"><div class="brand-mark">L</div><span><b>Life</b>invader</span></div><h1>Set a new password</h1><p class="sub">Choose a new password for your account.</p><form id="resetForm"><div class="field"><label>New password</label><input id="newPassword" type="password" minlength="8" required autocomplete="new-password"></div><p class="error" id="resetError" hidden></p><button class="btn primary" type="submit" style="width:100%">Update password</button></form></div></section>`;
+    $('#resetForm').onsubmit=async e=>{e.preventDefault();const password=$('#newPassword').value;const error=$('#resetError');const btn=$('#resetForm button');btn.disabled=true;try{if(password.length<8)throw new Error('Password must contain at least 8 characters.');const {error:err}=await state.client.auth.updateUser({password});if(err)throw err;toast('Password updated.');await state.client.auth.signOut();showAuth('login','Your password has been updated. Sign in with your new password.');}catch(err){error.textContent=friendlyError(err);error.hidden=false;btn.disabled=false;}};
+  }
+  function showAuth(mode='login', message='') {
+    $('#topActions').hidden=true;
+    const signup=mode==='signup';
+    root.innerHTML=`<section class="auth-screen"><div class="auth-card card"><div class="brand"><div class="brand-mark">L</div><span><b>Life</b>invader</span></div><h1>${signup?'Create your account':'Welcome back'}</h1><p class="sub">${signup?'Join the conversation on Lifeinvader.':'Sign in to continue to your feed.'}</p>${message?`<div class="notice">${escapeHtml(message)}</div>`:''}<form id="authForm">${signup?`<div class="field"><label for="displayName">Display name</label><input id="displayName" maxlength="40" required autocomplete="name" placeholder="Your name"></div><div class="field"><label for="username">Username</label><input id="username" maxlength="15" required autocomplete="username" pattern="[A-Za-z0-9_]{3,15}" placeholder="yourname"></div>`:''}<div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="password">Password</label><input id="password" type="password" required minlength="8" autocomplete="${signup?'new-password':'current-password'}" placeholder="At least 8 characters"></div>${signup?'<p class="muted small">Use at least 8 characters. Your email may need confirmation before the first sign-in.</p>':''}<p class="error" id="authError" hidden></p><button class="btn primary" style="width:100%" type="submit">${signup?'Create account':'Sign in'}</button></form><p class="switch-auth">${signup?'Already have an account?':'New to Lifeinvader?'} <button class="text-btn" id="authSwitch" type="button">${signup?'Sign in':'Create account'}</button></p>${!signup?'<p class="switch-auth"><button class="text-btn" id="forgotPassword" type="button">Forgot password?</button></p>':''}</div></section>`;
+    $('#authSwitch').addEventListener('click',()=>showAuth(signup?'login':'signup'));
+    $('#authForm').addEventListener('submit',async e=>{
+      e.preventDefault(); const error=$('#authError'); error.hidden=true;
+      const email=$('#email').value.trim().toLowerCase(); const password=$('#password').value;
+      const submit=$('#authForm button[type="submit"]'); submit.disabled=true; submit.textContent=signup?'Creating…':'Signing in…';
+      try {
+        if(signup){
+          const display_name=$('#displayName').value.trim(); const username=$('#username').value.trim();
+          const {data:existing,error:lookupError}=await state.client.from('profiles').select('id').eq('username',username.toLowerCase()).limit(1);
+          if(lookupError) throw lookupError; if(existing?.length) throw new Error('That username is already taken.');
+          if(!display_name) throw new Error('Enter your display name.');
+          if(!/^[A-Za-z0-9_]{3,15}$/.test(username)) throw new Error('Username must be 3–15 letters, numbers or underscores.');
+          if(password.length<8) throw new Error('Password must contain at least 8 characters.');
+          const {data,error:err}=await state.client.auth.signUp({email,password,options:{data:{display_name,username}}});
+          if(err) throw err;
+          if(data.session) await onSession(data.session);
+          else showAuth('login','Account created. Check your email to confirm the address, then sign in.');
+        } else {
+          const {data,error:err}=await state.client.auth.signInWithPassword({email,password});
+          if(err) throw err; await onSession(data.session);
+        }
+      } catch(err){error.textContent=friendlyError(err);error.hidden=false;submit.disabled=false;submit.textContent=signup?'Create account':'Sign in';}
+    });
+    const forgot=$('#forgotPassword'); if(forgot) forgot.addEventListener('click',async()=>{
+      const email=$('#email').value.trim().toLowerCase(); if(!email){toast('Enter your email address first.');return;}
+      try{const {error}=await state.client.auth.resetPasswordForEmail(email,{redirectTo:location.href});if(error)throw error;toast('Password reset email sent.');}catch(e){toast(friendlyError(e));}
+    });
+  }
+  function friendlyError(err){
+    const msg=String(err?.message||err||'Something went wrong.');
+    if(/username/i.test(msg)&&/duplicate|unique/i.test(msg)) return 'That username is already taken.';
+    if(/invalid login credentials/i.test(msg)) return 'Email or password is incorrect.';
+    if(/duplicate key|unique constraint/i.test(msg)) return 'That username is already taken.';
+    if(/password/i.test(msg)&&/at least/i.test(msg)) return 'Password must contain at least 8 characters.';
+    return msg;
+  }
+  async function onSession(session){
+    state.user=session?.user||null;
+    state.followInfo=null;
+    if(!state.user){state.profile=null;state.isAdmin=false;showAuth('login');return;}
+    let profile=null;
+    for(let i=0;i<4&&!profile;i++){
+      const {data,error}=await state.client.from('profiles').select('*').eq('id',state.user.id).maybeSingle();
+      if(error) throw error; profile=data; if(!profile) await new Promise(r=>setTimeout(r,350));
+    }
+    if(!profile){await state.client.auth.signOut();showAuth('login','Your profile could not be created. Check that the SQL setup script and profile trigger ran successfully.');return;}
+    state.profile=profile;
+    const {data:adminRow,error:adminErr}=await state.client.from('admin_roles').select('user_id').eq('user_id',state.user.id).maybeSingle();
+    if(adminErr && adminErr.code!=='PGRST116') console.warn('Admin role lookup:',adminErr.message);
+    state.isAdmin=!!adminRow;
+    $('#topActions').hidden=false; updateTopbar(); state.view='feed'; state.viewedProfile=null; await loadFeed();
+    const sharedId=new URLSearchParams(location.search).get('post');
+    if(sharedId) await loadSharedPost(sharedId);
+    renderApp();
+    if(sharedId){const target=document.querySelector(`[data-post-id="${CSS.escape(sharedId)}"]`);if(target){target.style.outline='2px solid var(--accent)';target.scrollIntoView({behavior:'smooth',block:'center'});}}
+  }
+  function updateTopbar(){
+    $('#topName').textContent=state.profile?.display_name||'';
+    $('#adminTop').hidden=!state.isAdmin;
+    const src=safeImageUrl(state.profile?.avatar_url); const avatar=$('#topAvatar');
+    if(src){avatar.innerHTML=`<img src="${escapeHtml(src)}" alt="">`;}else{avatar.textContent=initials(state.profile?.display_name);}
+  }
+  async function loadFeed(userId=null){
+    let query=state.client.from('posts').select('id,user_id,body,image_url,created_at,profiles!posts_user_id_fkey(id,username,display_name,avatar_url,verified)').order('created_at',{ascending:false}).limit(60);
+    if(userId) query=query.eq('user_id',userId);
+    const {data:posts,error}=await query; if(error) throw error;
+    state.feed=posts||[];
+    const ids=state.feed.map(p=>p.id);
+    if(ids.length){
+      const [{data:votes,error:voteErr},{data:comments,error:commentErr}]=await Promise.all([
+        state.client.from('post_votes').select('post_id,user_id,vote').in('post_id',ids),
+        state.client.from('comments').select('post_id').in('post_id',ids)
+      ]);
+      if(voteErr) throw voteErr; if(commentErr) throw commentErr;
+      const voteMap=new Map(), commentMap=new Map();
+      (votes||[]).forEach(v=>{const x=voteMap.get(v.post_id)||{up:0,down:0,mine:0};if(v.vote===1)x.up++;else if(v.vote===-1)x.down++;if(v.user_id===state.user.id)x.mine=v.vote;voteMap.set(v.post_id,x);});
+      (comments||[]).forEach(c=>commentMap.set(c.post_id,(commentMap.get(c.post_id)||0)+1));
+      state.feed.forEach(p=>{const v=voteMap.get(p.id)||{up:0,down:0,mine:0};p.up=v.up;p.down=v.down;p.myVote=v.mine;p.commentCount=commentMap.get(p.id)||0;});
+    }
+  }
+  function postCard(post){
+    const author=post.profiles||{}; const mine=post.user_id===state.user.id; const image=safeImageUrl(post.image_url);
+    const verified=author.verified?'<span class="verified" title="Verified">●</span>':'';
+    const activeComments=state.openComments.has(post.id);
+    return `<article class="card post" data-post-id="${escapeHtml(post.id)}"><div class="post-head">${avatarHtml(author,'sm')}<div class="post-meta"><button class="post-author" data-action="open-profile" data-user-id="${escapeHtml(author.id||'')}" type="button">${escapeHtml(author.display_name||'User')} ${verified}</button><div class="post-time">@${escapeHtml(author.username||'unknown')} · ${escapeHtml(timeAgo(post.created_at))}</div></div>${mine?'<button class="icon-btn post-delete" type="button" data-action="delete-post" title="Delete post">⋯</button>':''}</div><div class="post-body">${linkify(post.body||'')}</div>${image?`<img class="post-image" src="${escapeHtml(image)}" alt="Post image" loading="lazy">`:''}<div class="post-actions"><button class="action ${post.myVote===1?'active':''}" data-action="vote-up" type="button">▲ <span>${post.up||0}</span></button><button class="action ${post.myVote===-1?'active':''}" data-action="vote-down" type="button">▼ <span>${post.down||0}</span></button><button class="action ${activeComments?'active':''}" data-action="toggle-comments" type="button">Comments · ${post.commentCount||0}</button><button class="action" data-action="share" type="button">Share</button></div>${activeComments?`<section class="comments" data-comments-for="${escapeHtml(post.id)}"><div class="muted small">Loading comments…</div></section>`:''}</article>`;
+  }
+  function linkify(value){return escapeHtml(value).replace(/(^|\s)(#[\p{L}\p{N}_]+)/gu,'$1<span style="color:var(--accent);font-weight:700">$2</span>');}
+  function renderFeedInto(container,posts){
+    if(!posts.length){container.innerHTML='<div class="card empty"><div class="symbol">✍️</div><h3>No posts yet</h3><p class="muted small">Be the first to share something with the community.</p></div>';return;}
+    container.innerHTML=posts.map(postCard).join('');
+    state.openComments.forEach(id=>{const el=container.querySelector(`[data-comments-for="${CSS.escape(id)}"]`);if(el)loadComments(id,el);});
+  }
+  async function loadSharedPost(postId){
+    const {data:post,error}=await state.client.from('posts').select('id,user_id,body,image_url,created_at,profiles!posts_user_id_fkey(id,username,display_name,avatar_url,verified)').eq('id',postId).maybeSingle();
+    if(error) throw error; if(!post){toast('The shared post could not be found.');return;}
+    const [{data:votes,error:voteErr},{data:comments,error:commentErr}]=await Promise.all([
+      state.client.from('post_votes').select('post_id,user_id,vote').eq('post_id',postId),
+      state.client.from('comments').select('post_id').eq('post_id',postId)
+    ]);
+    if(voteErr)throw voteErr;if(commentErr)throw commentErr;
+    post.up=(votes||[]).filter(v=>v.vote===1).length;post.down=(votes||[]).filter(v=>v.vote===-1).length;
+    post.myVote=(votes||[]).find(v=>v.user_id===state.user.id)?.vote||0;post.commentCount=(comments||[]).length;
+    state.sharedPost=post;state.feed=[post];state.view='shared';
+  }
+  function renderSharedPost(){
+    root.innerHTML=`<div class="wrap"><div class="stack" style="max-width:760px;margin:auto"><button class="btn outline" id="backShared">← Back to feed</button><div id="sharedPostCard">${postCard(state.sharedPost)}</div></div></div>`;
+    bindFeedActions($('#sharedPostCard'));
+    $('#backShared').onclick=async()=>{history.replaceState({},'',location.pathname);state.sharedPost=null;state.view='feed';await loadFeed();renderApp();};
+  }
+  function getTrends(){const counts={};state.feed.forEach(p=>(p.body.match(/#[\p{L}\p{N}_]+/gu)||[]).forEach(t=>counts[t.toLowerCase()]=(counts[t.toLowerCase()]||0)+1));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);}
+  function renderApp(){
+    updateTopbar();
+    if(state.view==='profile'&&state.viewedProfile){renderPublicProfile();return;}
+    if(state.view==='shared'&&state.sharedPost){renderSharedPost();return;}
+    if(state.view==='my-profile'){renderMyProfile();return;}
+    if(state.view==='admin'&&state.isAdmin){renderAdmin();return;}
+    state.view='feed';
+    const totalLikes=state.feed.reduce((sum,p)=>sum+(p.up||0),0);
+    root.innerHTML=`<div class="wrap"><div class="grid"><aside class="stack left-col"><div class="card profile-card"><div class="cover"></div>${avatarHtml(state.profile,'lg')}<div class="profile-info"><h2>${escapeHtml(state.profile.display_name)} ${state.profile.verified?'<span class="verified">●</span>':''}</h2><div class="handle">@${escapeHtml(state.profile.username)}</div>${state.profile.bio?`<p class="bio small">${escapeHtml(state.profile.bio)}</p>`:''}<div class="stats"><div><b>${state.feed.filter(p=>p.user_id===state.user.id).length}</b><span>Posts in feed</span></div><div><b>${totalLikes}</b><span>Likes</span></div></div><button class="btn outline" style="width:100%" id="myProfileBtn">View profile</button></div></div><div class="card widget"><h3>Navigation</h3><button class="action" style="display:block;width:100%;text-align:left" id="navFeed">⌂ &nbsp;Home feed</button><button class="action" style="display:block;width:100%;text-align:left" id="navProfile">♙ &nbsp;My profile</button>${state.isAdmin?'<button class="action" style="display:block;width:100%;text-align:left" id="navAdmin">🛡 &nbsp;Creator tools</button>':''}</div></aside><section class="stack"><div class="card composer"><div class="compose-row">${avatarHtml(state.profile,'')}<textarea id="postText" maxlength="${MAX_POST_LENGTH}" placeholder="What's happening?"></textarea></div><div class="preview" id="imagePreview" hidden><img id="imagePreviewImg" alt="Selected image"><button type="button" id="removeImage" aria-label="Remove image">×</button></div><div class="compose-actions"><button class="btn secondary" id="chooseImage" type="button">＋ Photo</button><input id="postImage" class="hidden-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="counter" id="postCounter">0/${MAX_POST_LENGTH}</span><button class="btn primary" id="publishPost" type="button" disabled>Post</button></div></div><div class="compose-actions" style="border:0;margin:0;padding:0"><input class="search" id="feedSearch" type="search" placeholder="Search posts or #hashtags…"><button class="btn outline" id="refreshFeed" type="button">Refresh</button></div><div class="stack" id="feedList"></div></section><aside class="stack right-col"><div class="card widget"><h3>Trending topics</h3>${getTrends().length?getTrends().map(([tag,n])=>`<div class="trend"><b>${escapeHtml(tag)}</b><span class="muted">${n} posts</span></div>`).join(''):'<p class="muted small">Hashtags will appear here as people post.</p>'}</div><div class="card widget"><h3>About Lifeinvader</h3><p class="muted small">A community feed to share thoughts, photos and conversations. Your account and posts are stored online, not just in this browser.</p><p class="muted small">Be respectful. Do not post private information or content you do not have permission to share.</p></div></aside></div></div>`;
+    renderFeedInto($('#feedList'),state.feed);
+    $('#myProfileBtn').onclick=async()=>{try{await Promise.all([loadFeed(state.user.id),loadFollowInfo(state.user.id)]);state.view='my-profile';renderApp();}catch(e){toast(friendlyError(e));}};
+    $('#navFeed').onclick=()=>{state.view='feed';renderApp();};
+    $('#navProfile').onclick=async()=>{try{await Promise.all([loadFeed(state.user.id),loadFollowInfo(state.user.id)]);state.view='my-profile';renderApp();}catch(e){toast(friendlyError(e));}};
+    const adminNav=$('#navAdmin');if(adminNav)adminNav.onclick=()=>{state.view='admin';renderApp();};
+    bindFeedActions($('#feedList'));
+    setupComposer();
+    $('#feedSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();const filtered=state.feed.filter(p=>(p.body||'').toLowerCase().includes(q)||(p.profiles?.username||'').toLowerCase().includes(q));renderFeedInto($('#feedList'),filtered);});
+    $('#refreshFeed').onclick=async()=>{try{await loadFeed();renderApp();toast('Feed updated.');}catch(e){toast(friendlyError(e));}};
+  }
+  async function setupComposer(){
+    const ta=$('#postText'),file=$('#postImage'),publish=$('#publishPost'),counter=$('#postCounter');
+    function update(){counter.textContent=`${ta.value.length}/${MAX_POST_LENGTH}`;publish.disabled=!(ta.value.trim()||state.pendingPostImage);}
+    ta.addEventListener('input',update);$('#chooseImage').onclick=()=>file.click();
+    file.addEventListener('change',async()=>{const f=file.files?.[0];if(!f)return;try{state.pendingPostImage=await compressImage(f);$('#imagePreviewImg').src=state.pendingPostImage;$('#imagePreview').hidden=false;update();}catch(e){toast(e.message);}finally{file.value='';}});
+    $('#removeImage').onclick=()=>{state.pendingPostImage=null;$('#imagePreview').hidden=true;$('#imagePreviewImg').removeAttribute('src');update();};
+    publish.onclick=async()=>{
+      const body=ta.value.trim();if(!body&&!state.pendingPostImage)return;
+      publish.disabled=true;publish.textContent='Posting…';
+      try{
+        let image_url=null;if(state.pendingPostImage){const blob=dataUrlToBlob(state.pendingPostImage);image_url=await uploadImage(blob,'posts');}
+        const {error}=await state.client.from('posts').insert({user_id:state.user.id,body,image_url});if(error)throw error;
+        state.pendingPostImage=null;await loadFeed();renderApp();toast('Your post is live.');
+      }catch(e){toast(friendlyError(e));publish.disabled=false;publish.textContent='Post';}
+    };
+    update();
+  }
+  async function compressImage(file){
+    if(!file.type.startsWith('image/'))throw new Error('Choose an image file.');
+    if(file.size>MAX_IMAGE_BYTES)throw new Error('Image must be 5 MB or smaller.');
+    const bitmap=await createImageBitmap(file);const max=1400;const scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();
+    return canvas.toDataURL('image/jpeg',.84);
+  }
+  function dataUrlToBlob(dataUrl){const [head,body]=dataUrl.split(',');const mime=(head.match(/data:(.*?);base64/)||[])[1]||'image/jpeg';const raw=atob(body);const out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return new Blob([out],{type:mime});}
+  async function uploadImage(blob,folder){
+    const ext=blob.type==='image/png'?'png':blob.type==='image/webp'?'webp':'jpg';const path=`${state.user.id}/${folder}/${crypto.randomUUID()}.${ext}`;
+    const {error}=await state.client.storage.from(MEDIA_BUCKET).upload(path,blob,{contentType:blob.type,upsert:false});if(error)throw error;
+    const {data}=state.client.storage.from(MEDIA_BUCKET).getPublicUrl(path);return data.publicUrl;
+  }
+  function bindFeedActions(container){
+    container.addEventListener('click',async e=>{
+      const btn=e.target.closest('[data-action]');if(!btn)return;
+      const article=btn.closest('[data-post-id]');const id=article?.dataset.postId;if(!id)return;
+      const post=state.feed.find(p=>p.id===id);
+      try{
+        switch(btn.dataset.action){
+          case 'vote-up':case 'vote-down':{
+            const vote=btn.dataset.action==='vote-up'?1:-1;
+            if(post.myVote===vote){const {error}=await state.client.from('post_votes').delete().eq('post_id',id).eq('user_id',state.user.id);if(error)throw error;}
+            else{const {error}=await state.client.from('post_votes').upsert({post_id:id,user_id:state.user.id,vote},{onConflict:'post_id,user_id'});if(error)throw error;}
+            if(state.view==='shared') await loadSharedPost(id); else await loadFeed(state.view==='profile'?state.viewedProfile?.id:state.view==='my-profile'?state.user.id:null);renderApp();break;
+          }
+          case 'delete-post':{
+            if(!confirm('Delete this post permanently?'))return;const {error}=await state.client.from('posts').delete().eq('id',id);if(error)throw error;if(state.view==='shared'){state.sharedPost=null;state.view='feed';history.replaceState({},'',location.pathname);}await loadFeed(state.view==='profile'?state.viewedProfile?.id:state.view==='my-profile'?state.user.id:null);renderApp();toast('Post deleted.');break;
+          }
+          case 'toggle-comments':{
+            if(state.openComments.has(id))state.openComments.delete(id);else state.openComments.add(id);renderApp();break;
+          }
+          case 'share':{
+            const url=new URL(location.href);url.searchParams.set('post',id);const shareUrl=url.toString();
+            if(navigator.share){await navigator.share({title:'Lifeinvader post',url:shareUrl});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);toast('Post link copied.');}else{prompt('Copy this link:',shareUrl);}break;
+          }
+          case 'open-profile':{
+            const uid=btn.dataset.userId;if(!uid)return;await openProfile(uid);break;
+          }
+        }
+      }catch(err){toast(friendlyError(err));}
+    });
+    container.addEventListener('submit',async e=>{
+      const form=e.target.closest('.comment-form');if(!form)return;e.preventDefault();const postId=form.dataset.postId;const input=$('input',form);const body=input.value.trim();if(!body)return;
+      const submit=$('button',form);submit.disabled=true;
+      try{const {error}=await state.client.from('comments').insert({post_id:postId,user_id:state.user.id,body});if(error)throw error;input.value='';if(state.view==='shared') await loadSharedPost(postId); else await loadFeed(state.view==='profile'?state.viewedProfile?.id:state.view==='my-profile'?state.user.id:null);renderApp();toast('Comment added.');}catch(err){toast(friendlyError(err));}finally{submit.disabled=false;}
+    });
+  }
+  async function loadComments(postId,section){
+    if(!section)return;const {data,error}=await state.client.from('comments').select('id,post_id,user_id,body,created_at,profiles!comments_user_id_fkey(id,username,display_name,avatar_url)').eq('post_id',postId).order('created_at',{ascending:true}).limit(100);
+    if(error){section.innerHTML=`<p class="error">${escapeHtml(friendlyError(error))}</p>`;return;}
+    section.innerHTML=(data||[]).map(c=>`<div class="comment">${avatarHtml(c.profiles,'sm')}<div class="comment-content"><b>${escapeHtml(c.profiles?.display_name||'User')} <span class="muted">@${escapeHtml(c.profiles?.username||'')}</span> · ${escapeHtml(timeAgo(c.created_at))}</b><p>${escapeHtml(c.body)}</p>${c.user_id===state.user.id?`<button class="text-btn" data-comment-delete="${escapeHtml(c.id)}" type="button">Delete</button>`:''}</div></div>`).join('')+`<form class="comment-form" data-post-id="${escapeHtml(postId)}"><input maxlength="${MAX_COMMENT_LENGTH}" placeholder="Write a comment…" aria-label="Write a comment"><button class="btn primary" type="submit">Send</button></form>`;
+    section.querySelectorAll('[data-comment-delete]').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('Delete this comment?'))return;try{const {error}=await state.client.from('comments').delete().eq('id',btn.dataset.commentDelete);if(error)throw error;if(state.view==='shared') await loadSharedPost(postId); else await loadFeed(state.view==='profile'?state.viewedProfile?.id:state.view==='my-profile'?state.user.id:null);renderApp();toast('Comment deleted.');}catch(e){toast(friendlyError(e));}}));
+  }
+  async function loadFollowInfo(profileId){
+    const [{count:followers,error:e1},{count:following,error:e2},{data:relation,error:e3}]=await Promise.all([
+      state.client.from('follows').select('follower_id',{count:'exact',head:true}).eq('following_id',profileId),
+      state.client.from('follows').select('following_id',{count:'exact',head:true}).eq('follower_id',profileId),
+      state.client.from('follows').select('follower_id').eq('follower_id',state.user.id).eq('following_id',profileId).maybeSingle()
+    ]);
+    if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;
+    state.followInfo={followers:followers||0,following:following||0,isFollowing:!!relation};
+  }
+  async function toggleFollow(profileId){
+    const following=!!state.followInfo?.isFollowing;
+    if(following){const {error}=await state.client.from('follows').delete().eq('follower_id',state.user.id).eq('following_id',profileId);if(error)throw error;}
+    else{const {error}=await state.client.from('follows').insert({follower_id:state.user.id,following_id:profileId});if(error)throw error;}
+    await loadFollowInfo(profileId);renderApp();toast(following?'You unfollowed this account.':'You are now following this account.');
+  }
+  async function openProfile(userId){
+    try{const {data:profile,error}=await state.client.from('profiles').select('*').eq('id',userId).single();if(error)throw error;state.viewedProfile=profile;state.view='profile';await Promise.all([loadFeed(userId),loadFollowInfo(userId)]);renderApp();}catch(e){toast(friendlyError(e));}
+  }
+  function renderPublicProfile(){
+    const p=state.viewedProfile;const posts=state.feed;const total=posts.reduce((n,x)=>n+(x.up||0),0);
+    root.innerHTML=`<div class="wrap"><div class="stack" style="max-width:760px;margin:auto"><div class="card profile-hero"><div class="profile-cover"></div><div class="profile-hero-body">${avatarHtml(p,'lg')}<h1>${escapeHtml(p.display_name)} ${p.verified?'<span class="verified">●</span>':''}</h1><div class="handle">@${escapeHtml(p.username)}</div>${p.bio?`<p class="bio">${escapeHtml(p.bio)}</p>`:''}<div class="stats"><div><b>${posts.length}</b><span>Posts</span></div><div><b>${total}</b><span>Likes</span></div><div><b>${state.followInfo?.followers||0}</b><span>Followers</span></div><div><b>${state.followInfo?.following||0}</b><span>Following</span></div></div>${p.id!==state.user.id?`<button class="btn ${state.followInfo?.isFollowing?'outline':'primary'}" id="followUser">${state.followInfo?.isFollowing?'Following':'Follow'}</button> `:''}<button class="btn outline" id="backFeed">← Back to feed</button></div></div><div id="profilePosts" class="stack"></div></div></div>`;
+    renderFeedInto($('#profilePosts'),posts);bindFeedActions($('#profilePosts'));const followBtn=$('#followUser');if(followBtn)followBtn.onclick=async()=>{followBtn.disabled=true;try{await toggleFollow(p.id);}catch(e){toast(friendlyError(e));followBtn.disabled=false;}};$('#backFeed').onclick=()=>{state.view='feed';state.viewedProfile=null;state.followInfo=null;loadFeed().then(renderApp);};
+  }
+  function renderMyProfile(){
+    const p=state.profile;const posts=state.feed.filter(x=>x.user_id===state.user.id);const total=posts.reduce((n,x)=>n+(x.up||0),0);
+    root.innerHTML=`<div class="wrap"><div class="stack" style="max-width:760px;margin:auto"><div class="card profile-hero"><div class="profile-cover"></div><div class="profile-hero-body">${avatarHtml(p,'lg')}<h1>${escapeHtml(p.display_name)} ${p.verified?'<span class="verified">●</span>':''}</h1><div class="handle">@${escapeHtml(p.username)}</div>${p.bio?`<p class="bio">${escapeHtml(p.bio)}</p>`:''}<div class="stats"><div><b>${posts.length}</b><span>Posts</span></div><div><b>${total}</b><span>Likes</span></div><div><b>${state.followInfo?.followers||0}</b><span>Followers</span></div><div><b>${state.followInfo?.following||0}</b><span>Following</span></div><div><b>${new Date(p.created_at).toLocaleDateString('en-US',{month:'short',year:'numeric'})}</b><span>Joined</span></div></div><button class="btn primary" id="editProfile">Edit profile</button> <button class="btn outline" id="backFeed">← Back to feed</button></div></div><div id="profilePosts" class="stack"></div></div></div>`;
+    renderFeedInto($('#profilePosts'),posts);bindFeedActions($('#profilePosts'));$('#editProfile').onclick=openEditProfile;$('#backFeed').onclick=()=>{state.view='feed';loadFeed().then(renderApp);};
+  }
+  function openEditProfile(){
+    const p=state.profile;modalRoot.innerHTML=`<div class="modal-backdrop" id="editBackdrop"><div class="card modal"><div class="modal-head"><h2>Edit profile</h2><button class="icon-btn" id="closeEdit" type="button">×</button></div><form id="profileForm"><div class="field"><label>Display name</label><input id="editDisplay" maxlength="40" required value="${escapeHtml(p.display_name)}"></div><div class="field"><label>Username</label><input id="editUsername" maxlength="15" pattern="[A-Za-z0-9_]{3,15}" required value="${escapeHtml(p.username)}"></div><div class="field"><label>Bio</label><textarea id="editBio" maxlength="160">${escapeHtml(p.bio||'')}</textarea></div><div class="field"><label>Profile picture</label><input type="file" id="editAvatar" accept="image/png,image/jpeg,image/webp"></div><p class="error" id="profileError" hidden></p><div class="modal-foot"><button class="btn outline" type="button" id="cancelEdit">Cancel</button><button class="btn primary" type="submit">Save changes</button></div></form></div></div>`;
+    $('#closeEdit').onclick=closeModal;$('#cancelEdit').onclick=closeModal;$('#editBackdrop').addEventListener('click',e=>{if(e.target.id==='editBackdrop')closeModal();});
+    $('#profileForm').onsubmit=async e=>{e.preventDefault();const btn=$('#profileForm button[type="submit"]');btn.disabled=true;const error=$('#profileError');error.hidden=true;
+      try{const display_name=$('#editDisplay').value.trim(),username=$('#editUsername').value.trim(),bio=$('#editBio').value.trim();if(!display_name)throw new Error('Display name is required.');if(!/^[A-Za-z0-9_]{3,15}$/.test(username))throw new Error('Username must be 3–15 letters, numbers or underscores.');let avatar_url=p.avatar_url;const file=$('#editAvatar').files?.[0];if(file){const compressed=await compressImage(file);avatar_url=await uploadImage(dataUrlToBlob(compressed),'avatars');}
+        const {data,error:err}=await state.client.from('profiles').update({display_name,username,bio,avatar_url}).eq('id',state.user.id).select('*').single();if(err)throw err;state.profile=data;closeModal();renderApp();toast('Profile updated.');
+      }catch(err){error.textContent=friendlyError(err);error.hidden=false;btn.disabled=false;}
+    };
+  }
+  function closeModal(){modalRoot.innerHTML='';}
+  function openSettings(){
+    modalRoot.innerHTML=`<div class="modal-backdrop" id="settingsBackdrop"><div class="card modal"><div class="modal-head"><h2>Settings</h2><button class="icon-btn" id="closeSettings" type="button">×</button></div><div class="field"><label>Appearance</label><div style="display:flex;gap:8px"><button class="btn ${state.theme==='light'?'primary':'outline'}" id="lightTheme" type="button">Light</button><button class="btn ${state.theme==='dark'?'primary':'outline'}" id="darkTheme" type="button">Dark</button></div></div><div class="field"><label>Accent color</label><div style="display:flex;gap:10px;flex-wrap:wrap">${['#d62828','#2563eb','#16a34a','#7c3aed','#ea580c','#0d9488'].map(c=>`<button type="button" data-accent="${c}" title="${c}" style="width:30px;height:30px;border-radius:50%;border:2px solid ${state.accent===c?'var(--text)':'transparent'};background:${c}"></button>`).join('')}</div></div><div class="notice">Email and password are managed securely by Supabase Authentication. Never share your password with anyone.</div><div class="modal-foot"><button class="btn outline" id="closeSettings2" type="button">Done</button></div></div></div>`;
+    $('#closeSettings').onclick=closeModal;$('#closeSettings2').onclick=closeModal;$('#settingsBackdrop').onclick=e=>{if(e.target.id==='settingsBackdrop')closeModal();};
+    $('#lightTheme').onclick=()=>{state.theme='light';localStorage.setItem('li-theme',state.theme);setTheme();openSettings();};$('#darkTheme').onclick=()=>{state.theme='dark';localStorage.setItem('li-theme',state.theme);setTheme();openSettings();};
+    modalRoot.querySelectorAll('[data-accent]').forEach(btn=>btn.onclick=()=>{state.accent=btn.dataset.accent;localStorage.setItem('li-accent',state.accent);setTheme();openSettings();});
+  }
+  async function renderAdmin(){
+    root.innerHTML='<div class="wrap"><div class="stack" style="max-width:760px;margin:auto"><div class="card widget"><h2>Creator tools</h2><p class="muted small">Only accounts listed in the database admin_roles table can access this panel. Verified status is controlled by this role, not by a client-side passcode.</p><div class="muted small">Loading accounts…</div></div><button class="btn outline" id="adminBack">← Back to feed</button></div></div>';
+    $('#adminBack').onclick=()=>{state.view='feed';loadFeed().then(renderApp);};
+    try{const {data,error}=await state.client.from('profiles').select('id,username,display_name,verified').order('created_at',{ascending:false}).limit(100);if(error)throw error;
+      const card=$('.card.widget',root);card.innerHTML='<h2>Creator tools</h2><p class="muted small">Grant or remove the verified badge. Admin authorization is enforced by database policies.</p>'+data.map(p=>`<div class="admin-row"><div class="grow"><b>${escapeHtml(p.display_name)}</b><small>@${escapeHtml(p.username)}</small></div><button class="btn ${p.verified?'primary':'outline'}" data-verify-user="${escapeHtml(p.id)}" type="button">${p.verified?'Verified ✓':'Verify'}</button></div>`).join('');
+      card.querySelectorAll('[data-verify-user]').forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const id=btn.dataset.verifyUser;const person=data.find(x=>x.id===id);try{const {error}=await state.client.from('profiles').update({verified:!person.verified}).eq('id',id);if(error)throw error;person.verified=!person.verified;btn.className=`btn ${person.verified?'primary':'outline'}`;btn.textContent=person.verified?'Verified ✓':'Verify';toast('Verification updated.');}catch(e){toast(friendlyError(e));btn.disabled=false;}});
+    }catch(e){toast(friendlyError(e));}
+  }
+  function bindTopbar(){
+    $('#brandHome').onclick=()=>{if(state.user){state.view='feed';state.viewedProfile=null;loadFeed().then(renderApp);}};
+    $('#topProfile').onclick=async()=>{try{await Promise.all([loadFeed(state.user.id),loadFollowInfo(state.user.id)]);state.view='my-profile';renderApp();}catch(e){toast(friendlyError(e));}};$('#settingsOpen').onclick=openSettings;$('#adminTop').onclick=()=>{if(state.isAdmin){state.view='admin';renderApp();}};
+    $('#logoutBtn').onclick=async()=>{if(!confirm('Log out of Lifeinvader?'))return;await state.client.auth.signOut();state.user=null;state.profile=null;state.feed=[];showAuth('login');};
+  }
+  async function boot(){
+    setTheme();bindTopbar();
+    if(!isConfigured){showConfig();return;}
+    try{
+      state.client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+      const {data:{session},error}=await state.client.auth.getSession();if(error)throw error;
+      if(session)await onSession(session);else showAuth('login');
+      state.client.auth.onAuthStateChange((event,newSession)=>{setTimeout(()=>{if(event==='PASSWORD_RECOVERY'){showResetPassword();return;}if(event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION'||event==='USER_UPDATED')return;onSession(newSession).catch(e=>{console.error(e);toast(friendlyError(e));});},0);});
+    }catch(e){root.innerHTML=`<div class="config-screen"><div class="card"><h2>Connection problem</h2><p class="error">${escapeHtml(friendlyError(e))}</p><p class="muted small">Check your Supabase URL, publishable/anon key, database setup and network connection.</p></div></div>`;}
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
